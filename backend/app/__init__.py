@@ -1,0 +1,1 @@
+"""Medical CBIR application package."""

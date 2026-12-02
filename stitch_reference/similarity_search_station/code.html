@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary":"#ba0035","inverse-primary":"#6bd8cb","on-tertiary-container":"#fffbff","on-tertiary":"#ffffff","on-secondary-fixed":"#002113","error":"#ba1a1a","on-secondary-container":"#00714d","tertiary-fixed-dim":"#ffb3b6","on-primary":"#ffffff","on-tertiary-fixed":"#40000c","surface":"#f8f9ff","on-background":"#0b1c30","outline":"#6d7a77","primary-fixed-dim":"#6bd8cb","outline-variant":"#bcc9c6","error-container":"#ffdad6","surface-container-low":"#eff4ff","surface-container-high":"#dce9ff","surface-container-highest":"#d3e4fe","primary":"#00685f","surface-dim":"#cbdbf5","background":"#f8f9ff","tertiary-container":"#e21e49","inverse-surface":"#213145","on-tertiary-fixed-variant":"#920028","on-surface-variant":"#3d4947","on-primary-container":"#f4fffc","on-secondary-fixed-variant":"#005236","tertiary-fixed":"#ffdada","on-primary-fixed-variant":"#005049","surface-container":"#e5eeff","on-error-container":"#93000a","surface-bright":"#f8f9ff","on-surface":"#0b1c30","surface-container-lowest":"#ffffff","secondary-container":"#6cf8bb","secondary-fixed":"#6ffbbe","surface-variant":"#d3e4fe","primary-fixed":"#89f5e7","on-error":"#ffffff","secondary-fixed-dim":"#4edea3","secondary":"#006c49","primary-container":"#008378","on-primary-fixed":"#00201d","on-secondary":"#ffffff","inverse-on-surface":"#eaf1ff","surface-tint":"#006a61"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-md":"0.75rem","space-xs":"0.25rem","margin":"1.5rem","space-lg":"1.25rem","space-xl":"2rem","gutter":"1rem","space-sm":"0.5rem"},"fontFamily":{"mono-metric-sm":["JetBrains Mono"],"label-md":["Inter"],"headline-md":["Inter"],"headline-lg":["Inter"],"headline-xl":["Inter"],"label-lg":["Inter"],"mono-metric-md":["JetBrains Mono"],"mono-metric-lg":["JetBrains Mono"],"body-sm":["Inter"],"body-md":["Inter"],"body-lg":["Inter"]},"fontSize":{"mono-metric-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"400"}],"label-md":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-lg":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"mono-metric-md":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"500"}],"mono-metric-lg":["20px",{"lineHeight":"24px","letterSpacing":"-0.02em","fontWeight":"500"}],"body-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"body-md":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant/40"><div class="h-16 w-full px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-lg"><img alt="MammoCBIR Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCifB5Hs8F-gIswDXGbqLDFlbxSuxSQBEp7Upj8vH2i2uyUuXvo4fMgzdnUvJ1e0GvH3N49DdiyDZ27hYrMajXA130RL8MQvexoC1d5priXTo72-XdNbVyvXNAILQQfgz4P7ss8zoVuEeyeV1qZ-jRMr5zsd_d2NpfLMpCsrxEnVbbqbmqHUwssHTG5XbluwksGbOerxeHwgQcL7bsViPXoocDBbSpwYKbEhxSzuEH0ag"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface">MammoCBIR</span><span class="font-mono-metric-sm text-mono-metric-sm text-outline">CLINICAL ENGINE v2.4</span></div></div><nav class="flex items-center h-16 gap-space-sm" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a aria-current="page" class="h-16 flex items-center px-space-lg transition-colors text-primary font-semibold border-b-2 border-primary" data-path="search" href="#">Search</a><a class="h-16 flex items-center px-space-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="benchmark" href="#">Benchmark</a><a class="h-16 flex items-center px-space-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="pathology-registry" href="#">Pathology Registry</a></nav><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-low rounded-lg border border-outline-variant/30"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-mono-metric-sm text-mono-metric-sm text-on-surface-variant tracking-wider">PACS ONLINE</span><span class="font-mono-metric-sm text-mono-metric-sm text-outline ml-space-xs">0.04ms</span></div><div class="h-6 w-px bg-outline-variant/50"></div><div class="flex items-center gap-space-md"><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors rounded-lg hover:bg-surface-container-high" title="DICOM Engine Calibration" type="button"><span class="material-symbols-outlined text-[20px]">tune</span></button><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors rounded-lg hover:bg-surface-container-high" title="Diagnostic Display Settings" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1600px] mx-auto px-8 py-8">
+<!-- Sub-header Clinical Context -->
+<div class="flex items-center justify-between pb-6">
+<div class="flex items-center gap-3">
+<span class="font-headline-md text-headline-md text-on-surface">Similarity Search Stage</span>
+<span class="font-mono-metric-sm text-mono-metric-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded">WORKSTATION-04B</span>
+</div>
+<div class="flex items-center gap-4 text-outline font-mono-metric-sm text-mono-metric-sm">
+<span>COLLECTION: <strong class="text-on-surface">MIAS-DDSM-HYBRID</strong></span>
+<span>•</span>
+<span>INDEX: <strong class="text-on-surface">HNSW-L2</strong></span>
+<span>•</span>
+<span>EMBED DIMS: <strong class="text-on-surface">2048</strong></span>
+</div>
+</div>
+<!-- 2-Column Split Workspace (30% Query / 70% Results) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+<!-- ================= LEFT COLUMN: QUERY PANEL (30% / 4 Cols) ================= -->
+<section class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-6" style="border: 1px solid #E2E8F0;">
+<!-- Section Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-outline font-semibold">Query Case</span>
+</div>
+<button class="text-outline hover:text-on-surface text-label-md font-label-md flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+            Reset
+          </button>
+</div>
+<!-- Query Scan Container (#0B1120 DICOM Canvas) -->
+<div class="relative aspect-square w-full rounded-lg overflow-hidden flex items-center justify-center group" style="background-color: #0B1120; border: 1px solid #1e293b;">
+<!-- Mammogram Vector Visual (Anatomical Breast Profile with Fibroglandular Densities) -->
+<svg class="w-full h-full p-2 select-none" fill="none" viewbox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialgradient cx="45%" cy="50%" fx="35%" fy="45%" id="queryGlandular" r="55%">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"></stop>
+<stop offset="25%" stop-color="#cbd5e1" stop-opacity="0.8"></stop>
+<stop offset="55%" stop-color="#64748b" stop-opacity="0.45"></stop>
+<stop offset="85%" stop-color="#334155" stop-opacity="0.15"></stop>
+<stop offset="100%" stop-color="#0b1120" stop-opacity="0"></stop>
+</radialgradient>
+<lineargradient id="pectoralMuscle" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#94a3b8" stop-opacity="0.55"></stop>
+<stop offset="40%" stop-color="#475569" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#0b1120" stop-opacity="0"></stop>
+</lineargradient>
+<filter height="100%" id="noiseFilter" width="100%" x="0%" y="0%">
+<feturbulence basefrequency="0.04" numoctaves="3" result="noise" type="fractalNoise"></feturbulence>
+<fecolormatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0"></fecolormatrix>
+<fecomposite in="gl" in2="SourceGraphic" operator="in"></fecomposite>
+</filter>
+</defs>
+<!-- Chest wall & Pectoral Muscle Contour (Left CC view) -->
+<path d="M0 0 L115 0 L0 180 Z" fill="url(#pectoralMuscle)"></path>
+<!-- Breast Silhouette Contour -->
+<path d="M0 20 C140 20, 260 90, 275 165 C288 230, 210 295, 0 305 Z" fill="#1e293b" fill-opacity="0.75"></path>
+<!-- Fibroglandular Tissue Body -->
+<path d="M0 45 C115 50, 225 105, 235 165 C245 220, 180 270, 0 280 Z" fill="url(#queryGlandular)"></path>
+<!-- Micro-architectural Distortion and Core Density Focus -->
+<ellipse cx="140" cy="155" fill="#f8fafc" fill-opacity="0.85" filter="blur(6px)" rx="42" ry="36"></ellipse>
+<circle cx="146" cy="152" fill="#ffffff" fill-opacity="0.95" filter="blur(2px)" r="14"></circle>
+<!-- Radiopaque Microcalcification Cluster (Simulated) -->
+<circle cx="142" cy="148" fill="#ffffff" r="1.5"></circle>
+<circle cx="145" cy="145" fill="#ffffff" r="1"></circle>
+<circle cx="148" cy="150" fill="#ffffff" r="1.2"></circle>
+<circle cx="138" cy="153" fill="#ffffff" r="1"></circle>
+<circle cx="152" cy="154" fill="#ffffff" r="1.3"></circle>
+<circle cx="146" cy="158" fill="#ffffff" r="1"></circle>
+<!-- Diagnostic RoI Target Reticle (Primary Teal Accent) -->
+<g opacity="0.9" stroke="#00685f" stroke-width="1.2">
+<rect fill="rgba(0, 104, 95, 0.08)" height="70" rx="2" stroke-dasharray="4 3" width="70" x="110" y="120"></rect>
+<!-- Precision Corner Marks -->
+<path d="M106 120 L110 120 L110 124"></path>
+<path d="M184 120 L180 120 L180 124"></path>
+<path d="M106 190 L110 190 L110 186"></path>
+<path d="M184 190 L180 190 L180 186"></path>
+<!-- Subtle Center Crosshair -->
+<circle cx="145" cy="155" fill="none" r="3" stroke="#6bd8cb" stroke-width="1"></circle>
+<line stroke="#6bd8cb" stroke-width="0.8" x1="145" x2="145" y1="147" y2="163"></line>
+<line stroke="#6bd8cb" stroke-width="0.8" x1="137" x2="153" y1="155" y2="155"></line>
+</g>
+<!-- View Orientation Tag in SVG -->
+<text fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="end" x="290" y="35">L-CC</text>
+</svg>
+<!-- Floating HUD Controls -->
+<!-- Top Right: Upload / Swap Action -->
+<button class="absolute top-3 right-3 p-2 rounded-md text-slate-200 transition-colors" style="background-color: rgba(30, 41, 59, 0.85); border: 1px solid #475569;" title="Upload or swap DICOM instance" type="button">
+<span class="material-symbols-outlined text-[18px] block">sync_alt</span>
+</button>
+<!-- Bottom Left: Image ID Monospace Tag -->
+<div class="absolute bottom-3 left-3 px-2.5 py-1 rounded text-slate-300 font-mono-metric-sm text-mono-metric-sm backdrop-blur-sm" style="background-color: rgba(15, 23, 42, 0.85); border: 1px solid #334155;">
+            mdb028.pgm
+          </div>
+<!-- Bottom Right: Resolution Metric -->
+<div class="absolute bottom-3 right-3 text-slate-500 font-mono-metric-sm text-mono-metric-sm tracking-tight">
+            2560 × 3328 px
+          </div>
+</div>
+<!-- Form Controls -->
+<div class="flex flex-col gap-4">
+<!-- Model Selection -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-outline font-semibold uppercase tracking-wide">Model</label>
+<div class="relative">
+<button class="w-full bg-surface-container-lowest rounded-lg px-3.5 py-2.5 text-on-surface font-body-md text-body-md font-medium flex justify-between items-center transition-shadow hover:bg-surface-container-low" style="border: 1px solid #E2E8F0;" type="button">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  ResNet-50 (2048-D)
+                </span>
+<span class="material-symbols-outlined text-outline text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Top-K Selection -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-outline font-semibold uppercase tracking-wide">Top-K</label>
+<span class="font-mono-metric-sm text-mono-metric-sm text-outline">NEAREST VECTORS</span>
+</div>
+<div class="grid grid-cols-3 gap-1 bg-surface-container p-1 rounded-lg" style="border: 1px solid #E2E8F0;">
+<button class="py-1.5 text-center font-body-md text-body-md font-medium text-on-surface-variant rounded-md hover:bg-surface-container-lowest/80 transition" type="button">
+                3
+              </button>
+<button class="py-1.5 text-center font-body-md text-body-md font-semibold text-on-primary bg-primary rounded-md shadow-sm" type="button">
+                5
+              </button>
+<button class="py-1.5 text-center font-body-md text-body-md font-medium text-on-surface-variant rounded-md hover:bg-surface-container-lowest/80 transition" type="button">
+                10
+              </button>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-3 px-4 rounded-lg shadow-sm transition flex items-center justify-center gap-2 uppercase tracking-wide" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+          Search
+        </button>
+</section>
+<!-- ================= RIGHT COLUMN: RETRIEVAL RESULTS (70% / 8 Cols) ================= -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<!-- Top Status Bar -->
+<div class="bg-surface-container-lowest rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-4" style="border: 1px solid #E2E8F0;">
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Pill 1: Latency -->
+<div class="bg-secondary-container/40 text-on-secondary-container px-3 py-1 rounded-full font-mono-metric-sm text-mono-metric-sm font-semibold flex items-center gap-1.5" style="border: 1px solid rgba(0, 108, 73, 0.2);">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Latency: 1.42 ms
+            </div>
+<!-- Pill 2: Model Architecture -->
+<div class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full font-mono-metric-sm text-mono-metric-sm font-medium" style="border: 1px solid #E2E8F0;">
+              ResNet-50
+            </div>
+<!-- Pill 3: Match Configuration -->
+<div class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-md text-label-md font-semibold" style="border: 1px solid rgba(0, 104, 95, 0.25);">
+              Top 5 Matches
+            </div>
+</div>
+<!-- Right Status Info -->
+<div class="font-mono-metric-sm text-mono-metric-sm text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">database</span>
+<span>Database: 10,480 RoIs</span>
+</div>
+</div>
+<!-- 3-Column Results Grid for 5 Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+<!-- CARD #1 (Malignant Match) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-all duration-150" style="border: 1px solid #E2E8F0;">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden" style="background-color: #0B1120;">
+<svg class="w-full h-full p-2 select-none" fill="none" viewbox="0 0 240 240">
+<path d="M0 0 L80 0 L0 120 Z" fill="#475569" fill-opacity="0.35"></path>
+<path d="M0 15 C100 15, 190 70, 205 130 C215 175, 160 220, 0 230 Z" fill="#1e293b" fill-opacity="0.75"></path>
+<ellipse cx="110" cy="120" fill="#cbd5e1" fill-opacity="0.55" filter="blur(7px)" rx="48" ry="40"></ellipse>
+<ellipse cx="114" cy="118" fill="#f8fafc" fill-opacity="0.9" filter="blur(3px)" rx="20" ry="16"></ellipse>
+<!-- Spiculated Lesion Boundaries -->
+<path d="M102 110 L94 104 M126 112 L136 108 M115 132 L120 142 M105 125 L95 134" stroke="#e2e8f0" stroke-linecap="round" stroke-width="1.2"></path>
+<!-- Focused RoI Indicator -->
+<rect fill="rgba(226, 30, 73, 0.08)" height="50" rx="2" stroke="#e21e49" stroke-dasharray="3 2" stroke-width="1.2" width="52" x="88" y="95"></rect>
+</svg>
+<!-- Rank Tag -->
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-white font-mono-metric-sm text-mono-metric-sm font-bold backdrop-blur-sm" style="background-color: rgba(15, 23, 42, 0.9); border: 1px solid #334155;">#1</span>
+<!-- Pathology Tag -->
+<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-tertiary-container font-label-md text-label-md font-semibold backdrop-blur-sm" style="background-color: rgba(226, 30, 73, 0.15); border: 1px solid rgba(226, 30, 73, 0.4);">Malignant</span>
+</div>
+<div class="px-3.5 py-3 flex items-center justify-between" style="border-top: 1px solid #f1f5f9;">
+<span class="font-mono-metric-sm text-mono-metric-sm font-medium text-on-surface">mdb184.png</span>
+<span class="font-mono-metric-sm text-mono-metric-sm font-semibold text-primary bg-surface-container px-2 py-0.5 rounded">L2: 0.184</span>
+</div>
+</div>
+<!-- CARD #2 (Benign Match) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-all duration-150" style="border: 1px solid #E2E8F0;">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden" style="background-color: #0B1120;">
+<svg class="w-full h-full p-2 select-none" fill="none" viewbox="0 0 240 240">
+<path d="M0 0 L75 0 L0 110 Z" fill="#475569" fill-opacity="0.3"></path>
+<path d="M0 20 C110 20, 195 75, 200 135 C205 180, 150 225, 0 235 Z" fill="#1e293b" fill-opacity="0.75"></path>
+<ellipse cx="105" cy="115" fill="#94a3b8" fill-opacity="0.5" filter="blur(6px)" rx="42" ry="36"></ellipse>
+<!-- Well-circumscribed Oval Density (Fibroadenoma pattern) -->
+<circle cx="108" cy="116" fill="#e2e8f0" fill-opacity="0.85" filter="blur(2px)" r="18"></circle>
+<rect fill="rgba(0, 131, 120, 0.08)" height="45" rx="2" stroke="#008378" stroke-dasharray="3 2" stroke-width="1.2" width="45" x="86" y="94"></rect>
+</svg>
+<!-- Rank Tag -->
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-white font-mono-metric-sm text-mono-metric-sm font-bold backdrop-blur-sm" style="background-color: rgba(15, 23, 42, 0.9); border: 1px solid #334155;">#2</span>
+<!-- Pathology Tag -->
+<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-primary-container font-label-md text-label-md font-semibold backdrop-blur-sm" style="background-color: rgba(0, 131, 120, 0.15); border: 1px solid rgba(0, 131, 120, 0.4);">Benign</span>
+</div>
+<div class="px-3.5 py-3 flex items-center justify-between" style="border-top: 1px solid #f1f5f9;">
+<span class="font-mono-metric-sm text-mono-metric-sm font-medium text-on-surface">mdb012.png</span>
+<span class="font-mono-metric-sm text-mono-metric-sm font-semibold text-primary bg-surface-container px-2 py-0.5 rounded">L2: 0.221</span>
+</div>
+</div>
+<!-- CARD #3 (Normal Match) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-all duration-150" style="border: 1px solid #E2E8F0;">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden" style="background-color: #0B1120;">
+<svg class="w-full h-full p-2 select-none" fill="none" viewbox="0 0 240 240">
+<path d="M0 0 L70 0 L0 100 Z" fill="#475569" fill-opacity="0.3"></path>
+<path d="M0 25 C95 25, 185 80, 195 140 C202 185, 140 220, 0 230 Z" fill="#1e293b" fill-opacity="0.75"></path>
+<!-- Diffuse, Non-focal Glandular Architecture -->
+<path d="M0 50 C80 50, 150 95, 155 140 C160 170, 120 200, 0 210 Z" fill="#64748b" fill-opacity="0.4" filter="blur(8px)"></path>
+<ellipse cx="85" cy="120" fill="#cbd5e1" fill-opacity="0.45" filter="blur(4px)" rx="30" ry="24"></ellipse>
+<rect fill="rgba(0, 108, 73, 0.08)" height="42" rx="2" stroke="#006c49" stroke-dasharray="3 2" stroke-width="1.2" width="42" x="65" y="100"></rect>
+</svg>
+<!-- Rank Tag -->
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-white font-mono-metric-sm text-mono-metric-sm font-bold backdrop-blur-sm" style="background-color: rgba(15, 23, 42, 0.9); border: 1px solid #334155;">#3</span>
+<!-- Pathology Tag -->
+<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-secondary font-label-md text-label-md font-semibold backdrop-blur-sm" style="background-color: rgba(0, 108, 73, 0.15); border: 1px solid rgba(0, 108, 73, 0.35);">Normal</span>
+</div>
+<div class="px-3.5 py-3 flex items-center justify-between" style="border-top: 1px solid #f1f5f9;">
+<span class="font-mono-metric-sm text-mono-metric-sm font-medium text-on-surface">mdb209.png</span>
+<span class="font-mono-metric-sm text-mono-metric-sm font-semibold text-primary bg-surface-container px-2 py-0.5 rounded">L2: 0.287</span>
+</div>
+</div>
+<!-- CARD #4 (Benign Match) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-all duration-150" style="border: 1px solid #E2E8F0;">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden" style="background-color: #0B1120;">
+<svg class="w-full h-full p-2 select-none" fill="none" viewbox="0 0 240 240">
+<path d="M0 0 L85 0 L0 130 Z" fill="#475569" fill-opacity="0.32"></path>
+<path d="M0 15 C105 15, 192 72, 202 135 C210 180, 155 220, 0 230 Z" fill="#1e293b" fill-opacity="0.75"></path>
+<ellipse cx="102" cy="122" fill="#94a3b8" fill-opacity="0.5" filter="blur(6px)" rx="44" ry="38"></ellipse>
+<circle cx="105" cy="120" fill="#f1f5f9" fill-opacity="0.8" filter="blur(2px)" r="15"></circle>
+<rect fill="rgba(0, 131, 120, 0.08)" height="44" rx="2" stroke="#008378" stroke-dasharray="3 2" stroke-width="1.2" width="44" x="85" y="100"></rect>
+</svg>
+<!-- Rank Tag -->
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-white font-mono-metric-sm text-mono-metric-sm font-bold backdrop-blur-sm" style="background-color: rgba(15, 23, 42, 0.9); border: 1px solid #334155;">#4</span>
+<!-- Pathology Tag -->
+<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-primary-container font-label-md text-label-md font-semibold backdrop-blur-sm" style="background-color: rgba(0, 131, 120, 0.15); border: 1px solid rgba(0, 131, 120, 0.4);">Benign</span>
+</div>
+<div class="px-3.5 py-3 flex items-center justify-between" style="border-top: 1px solid #f1f5f9;">
+<span class="font-mono-metric-sm text-mono-metric-sm font-medium text-on-surface">mdb145.png</span>
+<span class="font-mono-metric-sm text-mono-metric-sm font-semibold text-primary bg-surface-container px-2 py-0.5 rounded">L2: 0.312</span>
+</div>
+</div>
+<!-- CARD #5 (Malignant Match) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-all duration-150" style="border: 1px solid #E2E8F0;">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden" style="background-color: #0B1120;">
+<svg class="w-full h-full p-2 select-none" fill="none" viewbox="0 0 240 240">
+<path d="M0 0 L78 0 L0 115 Z" fill="#475569" fill-opacity="0.35"></path>
+<path d="M0 18 C112 18, 198 75, 206 138 C212 180, 148 220, 0 232 Z" fill="#1e293b" fill-opacity="0.75"></path>
+<ellipse cx="115" cy="128" fill="#cbd5e1" fill-opacity="0.55" filter="blur(6px)" rx="46" ry="38"></ellipse>
+<ellipse cx="120" cy="124" fill="#ffffff" fill-opacity="0.9" filter="blur(3px)" rx="22" ry="18"></ellipse>
+<!-- Pleomorphic Microcalcifications inside lesion -->
+<circle cx="118" cy="122" fill="#ffffff" r="1.2"></circle>
+<circle cx="123" cy="120" fill="#ffffff" r="1"></circle>
+<circle cx="121" cy="127" fill="#ffffff" r="1.4"></circle>
+<rect fill="rgba(226, 30, 73, 0.08)" height="48" rx="2" stroke="#e21e49" stroke-dasharray="3 2" stroke-width="1.2" width="48" x="96" y="102"></rect>
+</svg>
+<!-- Rank Tag -->
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-white font-mono-metric-sm text-mono-metric-sm font-bold backdrop-blur-sm" style="background-color: rgba(15, 23, 42, 0.9); border: 1px solid #334155;">#5</span>
+<!-- Pathology Tag -->
+<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-tertiary-container font-label-md text-label-md font-semibold backdrop-blur-sm" style="background-color: rgba(226, 30, 73, 0.15); border: 1px solid rgba(226, 30, 73, 0.4);">Malignant</span>
+</div>
+<div class="px-3.5 py-3 flex items-center justify-between" style="border-top: 1px solid #f1f5f9;">
+<span class="font-mono-metric-sm text-mono-metric-sm font-medium text-on-surface">mdb091.png</span>
+<span class="font-mono-metric-sm text-mono-metric-sm font-semibold text-primary bg-surface-container px-2 py-0.5 rounded">L2: 0.345</span>
+</div>
+</div>
+<!-- SLOT 6: Diagnostic Auxiliary Comparator / Quick-Triage Reference -->
+<div class="rounded-xl p-5 flex flex-col justify-between bg-surface-container-low transition-all duration-150" style="border: 1px dashed #bcc9c6;">
+<div class="flex flex-col gap-2">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-outline font-semibold">Triage Alignment</span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                2 of 5 matches confirm malignant pathology. Mean L2 radius across retrieved candidates: <strong class="font-mono-metric-sm text-mono-metric-sm text-on-surface">0.270</strong>.
+              </p>
+</div>
+<div class="pt-4 flex flex-col gap-2" style="border-top: 1px solid rgba(188, 201, 198, 0.4);">
+<div class="flex justify-between items-center font-mono-metric-sm text-mono-metric-sm text-outline">
+<span>PATHOLOGY CONSENSUS</span>
+<span class="text-tertiary font-semibold">40% MALIGNANT</span>
+</div>
+<!-- Distribution Bar -->
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="bg-tertiary-container h-full" style="width: 40%"></div>
+<div class="bg-primary-container h-full" style="width: 40%"></div>
+<div class="bg-secondary h-full" style="width: 20%"></div>
+</div>
+<div class="flex justify-between text-[10px] font-mono-metric-sm text-outline pt-0.5">
+<span>2 Malignant</span>
+<span>2 Benign</span>
+<span>1 Normal</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div></main></body></html>
