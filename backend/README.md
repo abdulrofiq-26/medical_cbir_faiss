@@ -1,7 +1,7 @@
 ---
 title: MammoCBIR API
 emoji: 🩺
-colorFrom: teal
+colorFrom: green
 colorTo: blue
 sdk: gradio
 sdk_version: 5.9.1
