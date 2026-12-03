@@ -1,22 +1,17 @@
 from collections import Counter
-from pathlib import Path
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
 from sqlalchemy.orm import Session
-
 from ..database import get_db
 from ..models import EvaluationLog, MedicalImage
 from ..schemas import EvaluateRequest
 from ..services.evaluator import export_results, make_confusion
 from ..services.faiss_engine import engine as faiss_engine
 from ..services.feature_extractor import extractor
+from ..paths import PROJECT_ROOT
 from .search import image_url
-
 router = APIRouter(tags=["benchmark"])
-ROOT = Path(__file__).resolve().parents[3]
-
-
+ROOT = PROJECT_ROOT
 @router.post("/evaluate")
 def evaluate(request: EvaluateRequest, db: Session = Depends(get_db)):
     models = ["resnet50", "mobilenetv3"] if request.model == "both" else [request.model]
@@ -26,7 +21,7 @@ def evaluate(request: EvaluateRequest, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="No query images found. Prepare and index Mini-MIAS first.")
     reports = []
     for model_name in models:
-        actual, predicted, latencies = [], [], []
+        actual, predicted, latencies = [], []
         try:
             for query in queries:
                 vector = extractor.extract(ROOT / query.image_path, model_name)
@@ -47,7 +42,6 @@ def evaluate(request: EvaluateRequest, db: Session = Depends(get_db)):
             raise HTTPException(status_code=503, detail=str(exc)) from exc
     db.commit()
     return {"reports": reports}
-
 
 @router.get("/dashboard-stats")
 def dashboard_stats(db: Session = Depends(get_db)):

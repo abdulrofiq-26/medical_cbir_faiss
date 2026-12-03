@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Clock3, Database, FileImage, Search, ShieldCheck, SlidersHorizontal, Upload, X } from 'lucide-react';
-import { getDatasetSummary, imageUrl, searchSimilar, searchUploadedImage } from '../api/cbirApi';
+import { getDatasetSummary, getHealth, imageUrl, searchSimilar, searchUploadedImage } from '../api/cbirApi';
 import ImageResultCard from '../components/ImageResultCard';
 
 export default function SearchPage() {
@@ -21,9 +21,7 @@ export default function SearchPage() {
 
   async function refreshIndexStatus() {
     try {
-      const response = await fetch('/api/health');
-      if (!response.ok) throw new Error(`Backend returned ${response.status}`);
-      const health = await response.json();
+      const health = await getHealth();
       setIndexStatus(health.indexes || {});
       if (!health.dataset_ready) setSetupMessage('Dataset referensi belum disiapkan. Jalankan backend/scripts/prepare_mias.py lalu backend/scripts/seed_and_index.py.');
       else if (!health.indexes?.resnet50 && !health.indexes?.mobilenetv3) setSetupMessage('Indeks FAISS belum dibuat. Jalankan perintah seed_and_index.py sebelum melakukan pencarian.');
@@ -122,7 +120,7 @@ export default function SearchPage() {
         <section className="results-section">
           <div className="results-heading"><div><span className="eyebrow">VISUAL NEIGHBORS</span><h2>{result ? 'Closest matches' : 'Similarity results'}</h2></div>{result && <div className="latency-badge"><Clock3 size={15} /><strong>{result.latency_ms.toFixed(2)} ms</strong><span>INDEX SEARCH</span></div>}</div>
           {error && <div className="error-banner" role="alert">{error}</div>}
-          {result ? <><div className="submitted-query"><img src={result.query_image_url || activePreview} alt="Search query" /><div><span className="eyebrow">SEARCHED IMAGE · {result.ephemeral_query ? 'LOCAL FILE' : 'MINI-MIAS'}</span><strong>{result.query_image_name || queryImage?.image_name}</strong></div><FileImage size={18} /></div><div className="result-grid">{result.results.map((item, i) => <ImageResultCard item={item} rank={i + 1} key={item.id} />)}</div>{result.results.length === 0 && <p className="preview-empty">No neighbors returned. Build a reference FAISS index first.</p>}</> : <div className="empty-results"><div className="empty-art"><div className="scan-circle" /><Search size={25} /></div><h3>Ready when you are</h3><p>Pilih gambar Mini-MIAS atau unggah gambar dari perangkat, lalu cari tetangga visual di indeks.</p><div className="empty-caption"><span /> FAISS · IndexFlatL2 <span /> L2-NORMALIZED FEATURES</div></div>}
+          {result ? <><div className="submitted-query"><img src={result.query_image_url ? imageUrl(result.query_image_url) : activePreview} alt="Search query" /><div><span className="eyebrow">SEARCHED IMAGE · {result.ephemeral_query ? 'LOCAL FILE' : 'MINI-MIAS'}</span><strong>{result.query_image_name || queryImage?.image_name}</strong></div><FileImage size={18} /></div><div className="result-grid">{result.results.map((item, i) => <ImageResultCard item={item} rank={i + 1} key={item.id} />)}</div>{result.results.length === 0 && <p className="preview-empty">No neighbors returned. Build a reference FAISS index first.</p>}</> : <div className="empty-results"><div className="empty-art"><div className="scan-circle" /><Search size={25} /></div><h3>Ready when you are</h3><p>Pilih gambar Mini-MIAS atau unggah gambar dari perangkat, lalu cari tetangga visual di indeks.</p><div className="empty-caption"><span /> FAISS · IndexFlatL2 <span /> L2-NORMALIZED FEATURES</div></div>}
         </section>
       </div>
       {result && <div className="result-caption">Distances shown are squared L2 distances between L2-normalized feature vectors. Lower values indicate closer feature-space neighbors.</div>}

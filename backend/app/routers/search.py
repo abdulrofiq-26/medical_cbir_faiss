@@ -10,8 +10,9 @@ from ..models import EvaluationLog, MedicalImage
 from ..schemas import SearchRequest, SearchResponse, SearchResult
 from ..services.faiss_engine import INDEX_DIR, engine as faiss_engine
 from ..services.feature_extractor import extractor
+from ..paths import PROJECT_ROOT
 router = APIRouter(tags=["search"])
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = PROJECT_ROOT
 ALLOWED_UPLOAD_TYPES = {"image/png", "image/jpeg", "image/jpg", "image/webp", "image/bmp", "image/tiff", "image/x-portable-graymap", "application/octet-stream"}
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 

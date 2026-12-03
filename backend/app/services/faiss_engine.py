@@ -38,7 +38,12 @@ class FaissEngine:
         return index
 
     def load(self, model_name: str):
-        path = INDEX_DIR / f"{model_name.replace('mobilenetv3', 'mobilenet')}.index"
+        index_stem = model_name.replace('mobilenetv3', 'mobilenet')
+        path = INDEX_DIR / f"{index_stem}.index"
+        if not path.exists() and model_name == "resnet50":
+            legacy_path = INDEX_DIR / "resnet50.index"
+            if legacy_path.exists():
+                path = legacy_path
         if model_name in self.indexes:
             return self.indexes[model_name]
         if model_name in {"resnet50", "mobilenetv3"} and path.exists():

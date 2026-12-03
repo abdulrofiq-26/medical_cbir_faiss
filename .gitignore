@@ -14,20 +14,31 @@ env/
 # Environment variables & secrets
 .env
 .env.*
-!.env.example
+!/.env.example
+!frontend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
-# Raw & generated datasets / archives
+# Raw source dataset and archives are local-only; ship the prepared Space dataset.
 archive.zip
 *.zip
 MIAS/
 dataset/
+!backend/dataset/
+!backend/dataset/**
 
-# Local database, FAISS indexes, and generated benchmark artifacts
+# Keep generated local artifacts ignored except the prepared deployment DB/indexes.
 backend/storage/*.db
 backend/storage/*.sqlite
 backend/storage/*.sqlite3
 backend/storage/faiss_db/
+!backend/storage/faiss_db/
+!backend/storage/faiss_db/*.index
+!backend/storage/faiss_db/vectors.npz
+!backend/storage/faiss_db/training_manifest.json
 backend/storage/evaluation_results/
+!backend/storage/medical_cbir.db
 
 # Frontend dependencies, build outputs, and QA screenshots
 frontend/node_modules/

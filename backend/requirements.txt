@@ -1,5 +1,6 @@
 fastapi>=0.110,<1.0
 uvicorn[standard]>=0.27,<1.0
+gradio==5.9.1
 sqlalchemy>=2.0,<3.0
 pydantic>=2.6,<3.0
 python-multipart>=0.0.9,<1.0
@@ -7,7 +8,6 @@ Pillow>=10.0,<12.0
 numpy>=1.26,<3.0
 scikit-learn>=1.4,<2.0
 faiss-cpu>=1.8,<2.0
-# TensorFlow CPU 2.15.1 supports Python 3.10 on Windows (including TF/Keras API compatibility).
-tensorflow-cpu==2.15.1; python_version < "3.11" and sys_platform == "win32"
-tensorflow>=2.15,<2.16; python_version < "3.11" and sys_platform != "win32"
-tensorflow>=2.16,<2.23; python_version >= "3.11"
+# CPU TensorFlow: avoid CUDA packages on Hugging Face Spaces and local Windows installs.
+tensorflow-cpu>=2.16,<2.23; python_version >= "3.11"
+tensorflow-cpu==2.15.1; python_version < "3.11"
