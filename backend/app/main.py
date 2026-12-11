@@ -45,7 +45,9 @@ def health():
         "status": "ok",
         "dataset_ready": (DATASET_DIR / "reference").exists(),
         "indexes": {
-            "resnet50": any((INDEX_DIR / name).exists() for name in ("resnet.index", "resnet50.index")),
-            "mobilenetv3": (INDEX_DIR / "mobilenet.index").exists(),
+            model: {mode: (INDEX_DIR / f"{model}_{mode}.index").exists() or (mode == "raw" and (INDEX_DIR / legacy).exists())
+                    for mode in ("raw", "cropping", "clahe", "thresholding", "combined")
+                    for legacy in (("resnet.index" if model == "resnet50" else "mobilenet.index"),)}
+            for model in ("resnet50", "mobilenetv3")
         },
     }

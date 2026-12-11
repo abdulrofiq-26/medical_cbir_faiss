@@ -13,11 +13,12 @@ async function request(path, options = {}) {
 }
 
 export const imageUrl = (path) => path?.startsWith('http') || path?.startsWith('data:') ? path : `${API_BASE_URL}${path || ''}`;
-export const searchUploadedImage = (file, model, topK) => {
+export const searchUploadedImage = (file, model, topK, preprocessMode = 'raw') => {
   const body = new FormData();
   body.append('file', file);
   body.append('model', model);
   body.append('top_k', String(topK));
+  body.append('preprocess_mode', preprocessMode);
   return fetch(`${API_BASE_URL}/api/search-upload`, { method: 'POST', body }).then(async (response) => {
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));

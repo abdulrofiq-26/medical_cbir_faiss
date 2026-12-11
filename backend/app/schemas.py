@@ -7,6 +7,7 @@ class SearchRequest(BaseModel):
     query_image_id: int
     model: str = Field(default="resnet50", pattern="^(resnet50|mobilenetv3)$")
     top_k: int = Field(default=8, ge=1, le=50)
+    preprocess_mode: str = Field(default="raw", pattern="^(raw|cropping|clahe|thresholding|combined)$")
 
 
 class SearchResult(BaseModel):
@@ -21,6 +22,8 @@ class SearchResponse(BaseModel):
     query_image_id: int
     query_image_url: str
     model: str
+    preprocess_mode: str = "raw"
+    preprocessed_query_base64: str = ""
     latency_ms: float
     results: List[SearchResult]
 
@@ -28,6 +31,9 @@ class SearchResponse(BaseModel):
 class EvaluateRequest(BaseModel):
     model: str = Field(default="resnet50", pattern="^(resnet50|mobilenetv3|both)$")
     top_k: int = Field(default=5, ge=1, le=50)
+    preprocess_mode: str = Field(default="raw", pattern="^(raw|cropping|clahe|thresholding|combined|all)$")
+    compare_all_modes: bool = False
+    top_ks: List[int] = Field(default_factory=lambda: [3, 5, 10])
 
 
 class ConfusionMatrixResult(BaseModel):

@@ -1,4 +1,4 @@
-'''Seed SQLite records and build FAISS indexes using pretrained CNN features.'''
+'''Seed SQLite records and build mode-specific FAISS CNN indexes.'''
 import argparse
 import sys
 from pathlib import Path
@@ -7,11 +7,11 @@ from PIL import Image
 BACKEND = Path(__file__).resolve().parents[1]
 ROOT = BACKEND.parent
 sys.path.insert(0, str(BACKEND))
-
 from app.database import Base, SessionLocal, engine as db_engine  # noqa: E402
 from app.models import MedicalImage  # noqa: E402
 from app.services.faiss_engine import engine as faiss_engine  # noqa: E402
 from app.services.feature_extractor import extractor  # noqa: E402
+from app.services.image_preprocessor import PREPROCESS_MODES  # noqa: E402
 
 def image_records():
     for split, folder in (("reference", ROOT / "dataset" / "reference"), ("query", ROOT / "dataset" / "query_test")):
@@ -33,17 +33,16 @@ def color_histogram(image_path: Path, dimensions: int) -> np.ndarray:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", nargs="+", choices=("resnet50", "mobilenetv3"), default=("resnet50", "mobilenetv3"))
-    parser.add_argument("--allow-fallback", action="store_true", help="Build temporary color-histogram indexes if TensorFlow is broken; only for troubleshooting, not research")
+    parser.add_argument("--modes", nargs="+", choices=PREPROCESS_MODES, default=PREPROCESS_MODES)
+    parser.add_argument("--allow-fallback", action="store_true", help="Build temporary color-histogram indexes for troubleshooting only")
     args = parser.parse_args()
     records = list(image_records())
     references = [record for record in records if record[2] == "reference"]
     if not references:
         raise SystemExit("No reference PNGs found. Run backend/scripts/prepare_mias.py first.")
-
     Base.metadata.create_all(bind=db_engine)
     db = SessionLocal()
     try:
-        # Flush the inserted metadata rows so the integer IDs exist before indexing.
         db.query(MedicalImage).delete()
         db.commit()
         inserted = []
@@ -56,38 +55,34 @@ def main():
             db.refresh(entry)
         refs = [(entry, path) for entry, path, _, split in inserted if split == "reference"]
         indexed_ids = [entry.id for entry, _ in refs]
+        used_fallback = False
         for model_name in args.models:
-            vectors = []
-            extractor_used = "imagenet_cnn"
-            for index, (entry, path) in enumerate(refs, start=1):
-                try:
-                    vector = extractor.extract(path, model_name)
-                except (RuntimeError, ImportError) as exc:
-                    if not args.allow_fallback:
-                        raise SystemExit(
-                            f"TensorFlow CNN model unavailable: {exc}. Reinstall backend/requirements.txt. "
-                            "For local UI troubleshooting only, rerun with --allow-fallback."
-                        ) from exc
-                    vector = color_histogram(path, extractor.dimensions(model_name))
-                    extractor_used = "color_histogram_fallback_not_for_research"
-                vectors.append(vector)
-                if index % 5 == 0 or index == len(refs):
-                    print(f"{model_name}: indexed {index}/{len(refs)}", flush=True)
-            vector_matrix = np.vstack(vectors)
-            faiss_engine.build(model_name, indexed_ids, vector_matrix)
-            print(f"Built {model_name} index with {len(indexed_ids)} references using {extractor_used}.")
-            if extractor_used != "imagenet_cnn":
-                np.savez_compressed(
-                    BACKEND / "storage" / "faiss_db" / "vectors.npz",
-                    ids=np.asarray(indexed_ids, dtype=np.int64),
-                    **{f"{model_name}_vectors": vector_matrix},
-                )
-                (BACKEND / "storage" / "faiss_db" / "training_manifest.json").write_text(
-                    '{"feature_type":"color_histogram_fallback_not_for_research"}', encoding="utf-8"
-                )
-                print("WARNING: color histograms are not CNN features. This index is only for testing uploads/UI; do not use it in research.")
-            elif (BACKEND / "storage" / "faiss_db" / "training_manifest.json").exists():
-                (BACKEND / "storage" / "faiss_db" / "training_manifest.json").unlink()
+            for mode in args.modes:
+                vectors = []
+                mode_fallback = False
+                for index, (_entry, path) in enumerate(refs, start=1):
+                    try:
+                        vector = extractor.extract(path, model_name, mode)
+                    except (RuntimeError, ImportError) as exc:
+                        if not args.allow_fallback:
+                            raise SystemExit(f"TensorFlow CNN model unavailable: {exc}. Reinstall backend/requirements.txt.") from exc
+                        vector = color_histogram(path, extractor.dimensions(model_name))
+                        mode_fallback = True
+                        used_fallback = True
+                    vectors.append(vector)
+                    if index % 32 == 0 or index == len(refs):
+                        print(f"{model_name}/{mode}: {index}/{len(refs)}", flush=True)
+                vector_matrix = np.vstack(vectors)
+                faiss_engine.build(model_name, indexed_ids, vector_matrix, mode)
+                print(f"Built {model_name}/{mode} index: {len(indexed_ids)} references.", flush=True)
+                del vector_matrix, vectors
+                if mode_fallback:
+                    print("WARNING: fallback vectors are not valid CNN research features.", flush=True)
+        manifest = BACKEND / "storage" / "faiss_db" / "training_manifest.json"
+        if used_fallback:
+            manifest.write_text('{"feature_type":"color_histogram_fallback_not_for_research"}', encoding="utf-8")
+        elif manifest.exists():
+            manifest.unlink()
         print(f"Seeded {len(inserted)} images ({len(refs)} reference, {len(inserted) - len(refs)} query).")
     finally:
         db.close()
